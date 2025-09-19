@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option  java_package = "raf.gRPC";
+
+service NasdaqService {
+
+  rpc getAllCompanies(Empty) returns (stream GeneralCompanyInfo) {}
+
+  rpc ask(AskOrBidRequest) returns (stream AskOrBidOfferResponse) {}
+
+  rpc bid(AskOrBidRequest) returns (stream AskOrBidOfferResponse) {}
+
+  rpc getCompanyTransactionsForDate(CompanyTransactionsRequest) returns (stream TransactionResponse) {}
+
+  rpc order(OrderRequest) returns (OrderResponse) {}
+
+}
+
+
+message Empty {
+
+}
+
+message GeneralCompanyInfo {
+
+  string symbol = 1;
+  string name = 2;
+  string startingPriceToday = 3;
+  double priceChange = 4;
+  string date = 5;
+
+
+}
+
+message AskOrBidRequest {
+
+  string symbol = 1;
+  uint32 numberOfOffers = 2;
+
+}
+
+message AskOrBidOfferResponse {
+
+  string symbol = 1;
+  double priceOfShares = 2;
+  uint32 numberOfShares = 3;
+
+}
+
+message CompanyTransactionsRequest{
+
+  string symbol = 1;
+  string day = 2;
+
+}
+
+message TransactionResponse {
+
+  string symbol = 1;
+  string sellUserUsername = 2;
+  string buyUserUsername = 3;
+  uint32 numberOfShares = 4;
+  double priceOfShares = 5;
+  string date = 6;
+
+}
+
+message OrderRequest {
+
+  string username = 1;
+  string action = 2;
+  string symbol = 3;
+  double price = 4;
+  int32 numberOfShares = 5;
+
+}
+
+message OrderResponse {
+
+  string message = 1;
+
+}
+
+

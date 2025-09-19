@@ -1,0 +1,14 @@
+# IntelliJ
+.idea
+
+# OS
+.DS_Store
+
+# Build
+target
+dependency-reduced-pom.xml
+
+# Other
+transactionsHistory.txt
+
+

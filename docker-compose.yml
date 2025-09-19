@@ -1,0 +1,36 @@
+services:
+  server:
+    image: ghcr.io/1aksel1/nasdaq-server:latest
+    container_name: nasdaq-server
+    ports:
+      - "1337:1337"
+      - "7777:7777"
+
+  bot-client-1:
+    image: ghcr.io/1aksel1/nasdaq-client:latest
+    container_name: nasdaq-bot-client-1
+    depends_on:
+      - server
+    command: ["user4", "auto"]
+
+  bot-client-2:
+    image: ghcr.io/1aksel1/nasdaq-client:latest
+    container_name: nasdaq-bot-client-2
+    depends_on:
+      - server
+    command: ["user5","auto"]
+
+  bot-client-3:
+    image: ghcr.io/1aksel1/nasdaq-client:latest
+    container_name: nasdaq-bot-client-3
+    depends_on:
+      - server
+    command: ["user6", "auto"]
+
+  playground-client:
+    image: ghcr.io/1aksel1/nasdaq-client:latest
+    container_name: nasdaq-playground-client
+    depends_on:
+      - server
+    command: ["user1"]
+
